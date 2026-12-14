@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>藝用人體結構 3D 拼圖學習 — 骨骼與肌肉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span>🦴</span>
+        <h1>藝用人體結構 3D 拼圖學習</h1>
+        <span class="badge">真實 Z-Anatomy 模型</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg-group" role="tablist" aria-label="系統分區">
+          <button id="sys-bone" class="seg-btn active" data-sys="bone">🦴 骨骼區塊</button>
+          <button id="sys-muscle" class="seg-btn" data-sys="muscle">💪 肌肉區塊</button>
+          <button id="sys-both" class="seg-btn" data-sys="both">🧬 骨肉透視</button>
+        </div>
+
+        <div class="seg-group" role="tablist" aria-label="學習模式">
+          <button id="mode-explore" class="seg-btn active" data-mode="explore">🔍 探索拆解</button>
+          <button id="mode-puzzle" class="seg-btn" data-mode="puzzle">🧩 拼圖組裝</button>
+          <button id="mode-quiz" class="seg-btn" data-mode="quiz">🎯 名稱測驗</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-wrap">
+        <div class="viewport-toolbar">
+          <div class="toolbar-group">
+            <button id="cam-front" class="pill-btn">正面</button>
+            <button id="cam-back" class="pill-btn">背面</button>
+            <button id="cam-side" class="pill-btn">側面</button>
+            <button id="cam-reset" class="pill-btn">重置視角</button>
+            <button id="btn-restore-all" class="pill-btn">復原拆解</button>
+          </div>
+          <div class="toolbar-group">
+            <label id="xray-slider-wrap" class="slider-pill hidden">
+              <span>肌肉透明</span>
+              <input id="muscle-opacity" type="range" min="15" max="100" value="45" />
+            </label>
+            <button id="btn-clay" class="pill-btn" title="藝用石膏素描單色打光">🗿 石膏素描</button>
+            <button id="btn-sound" class="pill-btn active" title="切換回饋音效">🔊 音效</button>
+          </div>
+        </div>
+
+        <div id="canvas-container"></div>
+
+        <div id="hover-tooltip" class="hidden"></div>
+
+        <div class="hud-status">
+          <div id="hud-hint" class="hud-chip">🖱️ 左鍵旋轉・右鍵平移・滾輪縮放・點擊部位認識名稱</div>
+          <div id="hud-score" class="hud-chip hidden"></div>
+        </div>
+
+        <div id="loading-overlay" class="loading-overlay">
+          <div style="font-size: 28px;">🦴</div>
+          <div id="loading-text" style="font-weight: 600;">正在載入真實 3D 人體模型（6.9 MB）...</div>
+          <div class="progress-bar"><div id="loading-fill" class="progress-fill"></div></div>
+          <div style="font-size: 12px; color: var(--muted);">採用 Z-Anatomy 開源資料集（CC BY-SA 4.0）</div>
+        </div>
+      </section>
+
+      <aside id="side-panel" class="side-panel"></aside>
+    </main>
+  </div>
+
+  <script src="./libs/tween.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./libs/three.module.js",
+      "three/addons/": "./libs/"
+    }
+  }
+  </script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
